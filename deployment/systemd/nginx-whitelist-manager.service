@@ -1,0 +1,27 @@
+[Unit]
+Description=Nginx Whitelist Manager
+After=network.target
+
+[Service]
+Type=simple
+User=nwm
+Group=nwm
+EnvironmentFile=/etc/nginx-whitelist-manager/env
+WorkingDirectory=/var/lib/nginx-whitelist-manager
+ExecStart=/opt/nginx-whitelist-manager/nwm
+Restart=on-failure
+RestartSec=3
+
+# Hardening. NoNewPrivileges is deliberately NOT set: the service must be able to
+# run `sudo nginx -t` and `sudo systemctl reload nginx`.
+ProtectSystem=full
+ReadWritePaths=/etc/nginx/whitelist.d /var/lib/nginx-whitelist-manager
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictRealtime=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

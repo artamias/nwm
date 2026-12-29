@@ -1,0 +1,66 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --color-paper: #eef1f4;
+  --color-panel: #ffffff;
+  --color-ink: #121d29;
+  --color-ink-2: #4b5967;
+  --color-ink-3: #7b8896;
+  --color-rule: #d5dbe1;
+  --color-rule-2: #e6eaee;
+  --color-allow: #0f766e;
+  --color-allow-soft: #e1f1ef;
+  --color-deny: #b42318;
+  --color-deny-soft: #fbe9e7;
+  --color-pending: #b45309;
+  --color-pending-soft: #fdf0dc;
+  --color-side: #121d29;
+  --color-side-2: #1c2a39;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+  font-size: 15px;
+  line-height: 1.5;
+}
+:focus-visible {
+  outline: 2px solid var(--color-allow);
+  outline-offset: 2px;
+}
+.input {
+  @apply w-full rounded-md border border-rule bg-panel px-3 py-2 text-ink placeholder:text-ink-3;
+}
+.input:focus {
+  @apply border-allow outline-none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-allow) 18%, transparent);
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md border border-rule bg-panel px-3.5 py-2 font-medium text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-primary {
+  @apply border-allow bg-allow text-white hover:bg-[#0c5f59];
+}
+.btn-danger {
+  @apply border-deny bg-deny text-white hover:bg-[#98201a];
+}
+.th {
+  @apply px-4 py-2.5 text-left text-xs font-medium text-ink-2;
+}
+.td {
+  @apply px-4 py-3 align-middle;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
